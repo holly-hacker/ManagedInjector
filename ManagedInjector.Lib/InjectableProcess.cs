@@ -140,8 +140,7 @@ namespace HoLLy.ManagedInjector
 				ProcessArchitecture.NetFrameworkV2 => new FrameworkV2Injector(),
 				ProcessArchitecture.NetFrameworkV4 => new FrameworkV4Injector(),
 				ProcessArchitecture.Mono => throw new NotImplementedException("Mono injector is not yet implemented"),
-				ProcessArchitecture.NetCore => throw new NotImplementedException(
-					".NET Core injector is not yet implemented"),
+				ProcessArchitecture.NetCore => new CoreClrInjector(),
 				ProcessArchitecture.Unknown => throw new Exception(
 					"Tried to inject into process with unknown architecture"),
 				_ => throw new NotSupportedException($"No injector found for architecture {arch}"),
